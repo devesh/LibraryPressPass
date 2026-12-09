@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Report an issue · Library Press Pass</title>
+    <link rel="stylesheet" href="report.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="mark" aria-hidden="true">LP</div>
+      <div>
+        <p class="eyebrow">Library Press Pass</p>
+        <h1>Report an issue</h1>
+        <p class="lede">Choose a type, review the context, then open the matching GitHub issue form.</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <form id="report-form" class="panel">
+        <section class="step">
+          <div class="step-heading">
+            <span class="step-number" aria-hidden="true">1</span>
+            <div>
+              <h2>Choose a type</h2>
+              <p>This selects the GitHub issue template.</p>
+            </div>
+          </div>
+          <label class="field">
+            <span class="sr-only">Issue type</span>
+            <select id="issue-type" required></select>
+          </label>
+        </section>
+
+        <section class="step">
+          <div class="step-heading">
+            <span class="step-number" aria-hidden="true">2</span>
+            <div>
+              <h2>Review context</h2>
+              <p>These values prefill the GitHub form. Leave anything blank and fill it in on GitHub.</p>
+            </div>
+          </div>
+
+          <div class="context-grid">
+            <label id="resource-field" class="field">
+              <span id="resource-label">Newspaper or resource</span>
+              <input id="resource" list="resource-options" placeholder="The New York Times" />
+              <datalist id="resource-options"></datalist>
+            </label>
+
+            <label id="library-field" class="field">
+              <span>Library system</span>
+              <select id="library">
+                <option value="">Not specified / not listed</option>
+              </select>
+            </label>
+
+            <label id="page-field" class="field">
+              <span id="page-label">Page where you saw the problem</span>
+              <input id="current-url" inputmode="url" placeholder="https://www.example.com/article" />
+            </label>
+
+            <label id="access-field" class="field" hidden>
+              <span>Library access page that is incorrect</span>
+              <input id="access-page" inputmode="url" placeholder="https://library.example.org/access" />
+            </label>
+
+            <label id="library-name-field" class="field" hidden>
+              <span>Library system name</span>
+              <input id="library-name" placeholder="Example County Library" />
+            </label>
+
+            <label id="library-location-field" class="field" hidden>
+              <span>City, county, or state</span>
+              <input id="library-location" placeholder="Example County, California" />
+            </label>
+
+            <label id="resource-pages-field" class="field field-wide" hidden>
+              <span>Online resources page(s)</span>
+              <textarea id="resource-pages" rows="3" placeholder="One URL per line&#10;https://library.example.org/online-resources"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="step">
+          <div class="step-heading">
+            <span class="step-number" aria-hidden="true">3</span>
+            <div>
+              <h2>Open GitHub</h2>
+              <p>The issue template asks for the remaining details and enforces its own required fields.</p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="open-github" class="primary" type="submit">Open GitHub issue</button>
+            <a id="issue-link" class="secondary" target="_blank" rel="noopener" hidden>Open link manually</a>
+          </div>
+          <p id="status" class="inline-status" role="status" aria-live="polite"></p>
+          <p class="privacy">Do not include library card numbers, PINs, passwords, or other personal information. GitHub issues are public.</p>
+        </section>
+      </form>
+    </main>
+
+    <footer>
+      Reports go to the
+      <a href="https://github.com/devesh/LibraryPressPass/issues" target="_blank" rel="noopener">LibraryPressPass GitHub repository</a>.
+      Library Press Pass never collects card numbers, PINs, or passwords.
+    </footer>
+
+    <script src="../config/newspapers.js"></script>
+    <script src="../config/libraries.js"></script>
+    <script src="../shared/catalog.js"></script>
+    <script src="../shared/report.js"></script>
+    <script src="report.js"></script>
+  </body>
+</html>

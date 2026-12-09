@@ -18,6 +18,7 @@
 
   document.getElementById('manage-cards').addEventListener('click', openOptions);
   document.getElementById('open-options').addEventListener('click', openOptions);
+  document.getElementById('report-issue').addEventListener('click', openReport);
 
   settingsApi.getSettings((settings) => {
     state.settings = settings;
@@ -30,6 +31,29 @@
   function openOptions() {
     if (chrome.runtime.openOptionsPage) chrome.runtime.openOptionsPage();
     else chrome.tabs.create({ url: chrome.runtime.getURL('options/options.html') });
+  }
+
+  function openReport() {
+    const params = new URLSearchParams();
+    const url = state.tab && state.tab.url ? state.tab.url : '';
+    if (url) {
+      params.set('url', url);
+      try {
+        const newspaper = catalog.getNewspaperForHostname(new URL(url).hostname);
+        if (newspaper) {
+          params.set('issue', 'paywall-detection');
+          params.set('newspaper', newspaper.id);
+        }
+      } catch {
+        /* Ignore malformed tab URLs. */
+      }
+    }
+    if (state.settings.libraries.length === 1) params.set('library', state.settings.libraries[0]);
+
+    const base = chrome.runtime.getURL('report/report.html');
+    const reportUrl = params.toString() ? `${base}?${params.toString()}` : base;
+    chrome.tabs.create({ url: reportUrl });
+    window.close();
   }
 
   function openUrl(url) {

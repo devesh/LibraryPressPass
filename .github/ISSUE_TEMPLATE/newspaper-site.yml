@@ -1,0 +1,54 @@
+name: Newspaper site not recognized
+description: A newspaper website is not in the catalog, so Library Press Pass never checks it.
+title: "[Newspaper] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Please do not include card numbers, PINs, passwords, or other personal information.
+
+  - type: input
+    id: newspaper_name
+    attributes:
+      label: Newspaper name
+      placeholder: The Example Times
+    validations:
+      required: true
+
+  - type: input
+    id: site_url
+    attributes:
+      label: Newspaper website
+      placeholder: https://www.exampletimes.com
+    validations:
+      required: true
+
+  - type: input
+    id: library
+    attributes:
+      label: Library card that provides access
+      placeholder: Example Public Library
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Does your library provide access to this paper? Do you have an access page?
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      value: |
+        - Extension version:
+        - Browser:
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have removed card numbers, PINs, passwords, and other personal information.
+          required: true

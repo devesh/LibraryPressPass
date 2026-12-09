@@ -85,15 +85,28 @@ test('access summary aggregates newspapers and services', () => {
   assert.equal(pressreader.count, 2);
 });
 
-test('access summary includes paid non-newspaper resources', () => {
-  const sfpl = catalog.summarizeAccess(['sfpl']);
-  assert.ok(sfpl.some((item) => item.label === 'Consumer Reports'));
-  assert.ok(sfpl.some((item) => item.label === 'Rosetta Stone'));
+test('access summary includes categorized non-newspaper resources', () => {
+  const summary = catalog.summarizeAccess(['sfpl', 'san-diego-public', 'santa-clara-county']);
+  const resources = summary.filter((item) => item.type === 'service' && item.key.startsWith('extra:'));
+  assert.ok(resources.some((item) => item.category === 'paid'));
+  assert.ok(resources.some((item) => item.category === 'library'));
+  for (const item of resources) {
+    const label = item.key.slice('extra:'.length);
+    assert.equal(item.category, catalog.getServiceDefinition(label).category);
+  }
+});
 
-  const sandiego = catalog.summarizeAccess(['san-diego-public']);
-  assert.ok(sandiego.some((item) => item.label === 'Rosetta Stone'));
+test('service classifications use the documented categories', () => {
+  const allowed = new Set(['paid', 'library']);
+  for (const service of catalog.SERVICES) {
+    assert.ok(allowed.has(service.category), `unexpected category for ${service.label}: ${service.category}`);
+  }
+});
 
-  const santaClara = catalog.summarizeAccess(['santa-clara-county']);
-  assert.ok(santaClara.some((item) => item.label === 'LinkedIn Learning'));
-  assert.ok(santaClara.some((item) => item.label === 'Mango Languages'));
+test('every extra resource has an explicit classification', () => {
+  const classified = new Set(catalog.SERVICES.map((service) => service.label));
+  const extras = new Set(catalog.LIBRARIES.flatMap((library) => library.extras || []));
+  for (const label of extras) {
+    assert.ok(classified.has(label), `unclassified resource: ${label}`);
+  }
 });

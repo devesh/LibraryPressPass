@@ -9,6 +9,25 @@ if (typeof importScripts === 'function' && typeof LibraryAccessCatalog === 'unde
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message && message.type === 'library-press-pass:open-report') {
+    const params = new URLSearchParams();
+    const mapping = {
+      issueType: 'issue',
+      newspaperId: 'newspaper',
+      libraryId: 'library',
+      url: 'url',
+      accessUrl: 'access'
+    };
+    for (const [source, target] of Object.entries(mapping)) {
+      if (message[source]) params.set(target, message[source]);
+    }
+    const base = chrome.runtime.getURL('report/report.html');
+    const url = params.toString() ? `${base}?${params.toString()}` : base;
+    chrome.tabs.create({ url });
+    sendResponse({ opened: true });
+    return false;
+  }
+
   if (!message || message.type !== 'library-press-pass:resolve') return undefined;
 
   LibraryAccessSettings.getSettings((settings) => {

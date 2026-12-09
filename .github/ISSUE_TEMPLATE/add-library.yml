@@ -1,0 +1,55 @@
+name: Add a library system
+description: Request support for a library system and provide the pages that list its online resources.
+title: "[Library] Add "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion. Please provide the library's own web page or pages that list its online resources. Do not include card numbers, PINs, passwords, or other personal information.
+
+  - type: input
+    id: library_name
+    attributes:
+      label: Library system name
+      placeholder: Example County Library
+    validations:
+      required: true
+
+  - type: input
+    id: library_location
+    attributes:
+      label: City, county, or state
+      placeholder: Example County, California
+
+  - type: textarea
+    id: resource_pages
+    attributes:
+      label: Online resources page(s)
+      description: One URL per line. Please use the library's official pages.
+      placeholder: |
+        https://library.example.org/online-resources
+        https://library.example.org/newspapers
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything else?
+      description: Optional notes about the library or its card system.
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      value: |
+        - Extension version:
+        - Browser:
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have removed card numbers, PINs, passwords, and other personal information.
+          required: true

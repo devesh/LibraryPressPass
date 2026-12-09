@@ -1,0 +1,52 @@
+name: Missing library resource
+description: A library provides access to a resource, but it is missing from the extension's access summary.
+title: "[Missing resource] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Please do not include library card numbers, PINs, passwords, or other personal information.
+
+  - type: input
+    id: resource
+    attributes:
+      label: Missing resource
+      placeholder: Name of the missing resource
+    validations:
+      required: true
+
+  - type: input
+    id: library
+    attributes:
+      label: Library card
+      placeholder: San Francisco Public Library
+
+  - type: input
+    id: page_url
+    attributes:
+      label: Library page that lists the resource
+      placeholder: https://library.example.org/online-resources
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What does the library page say about this resource?
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      value: |
+        - Extension version:
+        - Browser:
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have removed card numbers, PINs, passwords, and other personal information.
+          required: true

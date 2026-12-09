@@ -15,6 +15,7 @@ const sharedEntries = [
   'content',
   'options',
   'popup',
+  'report',
   'assets'
 ];
 

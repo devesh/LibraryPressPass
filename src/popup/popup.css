@@ -211,4 +211,10 @@ footer {
   font-size: 11px;
 }
 
+.footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+
 .hidden { display: none !important; }

@@ -1,0 +1,60 @@
+name: Incorrect library access page
+description: A library access page is wrong, expired, or does not lead to the expected resource.
+title: "[Access page] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Please do not include library card numbers, PINs, passwords, or other personal information.
+
+  - type: input
+    id: resource
+    attributes:
+      label: Newspaper or resource
+      placeholder: The New York Times
+    validations:
+      required: true
+
+  - type: input
+    id: library
+    attributes:
+      label: Library card
+      placeholder: San Francisco Public Library
+
+  - type: input
+    id: access_page
+    attributes:
+      label: Incorrect access page
+      placeholder: https://library.example.org/access-page
+    validations:
+      required: true
+
+  - type: input
+    id: page_url
+    attributes:
+      label: Page where you started
+      placeholder: https://www.example.com/article
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong?
+      description: For example, the link expires, asks for the wrong library, or redirects somewhere unrelated.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      value: |
+        - Extension version:
+        - Browser:
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have removed card numbers, PINs, passwords, and other personal information.
+          required: true

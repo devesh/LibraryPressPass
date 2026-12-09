@@ -13,6 +13,26 @@ It does not bypass paywalls. It sends you to the legitimate access page your lib
 - Summarizes the newspapers and other online resources your selected cards unlock.
 - Never asks for or stores card numbers, PINs, or passwords.
 
+## Screenshots
+
+**Settings: choose cards and see everything they unlock**
+
+![Settings page showing selected library cards and the newspapers and online resources they provide](docs/screenshots/options.png)
+
+**Paywall redirect card (illustrative)**
+
+![Synthetic newspaper paywall with the Library Press Pass redirect card](docs/screenshots/paywall-card.png)
+
+*This is a synthetic article page, not a real New York Times page. The “Daily Example” masthead is fictional; the extension card uses a real library route for demonstration.*
+
+**Popup**
+
+<img src="docs/screenshots/popup.png" alt="Extension popup showing the best library access route and alternatives" width="370" />
+
+**Report flow**
+
+![Report page with issue type and prefilled context](docs/screenshots/report.png)
+
 ## Your library cards
 
 The catalog starts with these 24 library cards:
@@ -70,26 +90,25 @@ PressReader coverage varies by library and by title. The access summary is delib
 
 ## Other online resources
 
-The access summary also lists paid online resources that come with a card, separate from newspapers and magazines. Examples currently in the catalog include:
+The access summary lists only non-newspaper resources that a library card helps access, in two groups:
 
-- Consumer Reports
-- Rosetta Stone
-- Mango Languages
-- LinkedIn Learning
-- Kanopy
-- hoopla
-- JSTOR
-- Ancestry Library
-- Flipster
-- Creativebug
-- LearningExpress
-- Tutor.com and Brainfuse
-- Udemy
-- Morningstar and Value Line
-- Pronunciator
-- O'Reilly Learning
+- **Resources that normally cost money:** products with a standalone consumer or institutional subscription.
+- **Library-only services:** platforms that are only usable through a library card or library-provided service.
 
-Availability is per card and changes over time. The options page shows the union of everything your selected cards unlock, with counts when more than one card provides the same resource. This catalog is informational; the extension's redirect behavior is focused on newspaper paywalls.
+The classification is defined in [`src/config/services.js`](src/config/services.js). Availability is per card and changes over time. The options page shows the union of everything your selected cards unlock, with counts when more than one card provides the same resource. This catalog is informational; the extension's redirect behavior is focused on newspaper paywalls.
+
+## Reporting an issue
+
+Use **Report** from the popup, the settings page, or the paywall card. The report form can prefill:
+
+- A broken paywall detection
+- An incorrect or expired library access page
+- A missing library-provided resource
+- A library system that should be added, including its online-resource pages
+- A newspaper site that is not recognized
+- Anything else, including feature requests
+
+The form opens a prefilled GitHub issue form for review; nothing is submitted automatically. The extension page is intentionally limited to **choose type → review context → open GitHub**; the GitHub template collects the remaining details and enforces its own required fields. Templates live in [`.github/ISSUE_TEMPLATE`](.github/ISSUE_TEMPLATE). Reports are public, so the form warns against including card numbers, PINs, passwords, or other personal information.
 
 ## How access is chosen
 
@@ -131,10 +150,11 @@ GitHub Actions runs the tests, builds both browser variants, and uploads zipped 
 
 ## Configuration
 
-The extension is intentionally data-driven. Libraries, newspaper domains, access pages, and paywall clues live in editable config files:
+The extension is intentionally data-driven. Libraries, newspaper domains, access pages, paywall clues, and non-newspaper resource classifications live in editable config files:
 
 - [`src/config/libraries.js`](src/config/libraries.js)
 - [`src/config/newspapers.js`](src/config/newspapers.js)
+- [`src/config/services.js`](src/config/services.js)
 
 See [docs/CONFIGURATION.md](docs/CONFIGURATION.md) for the schema and examples.
 

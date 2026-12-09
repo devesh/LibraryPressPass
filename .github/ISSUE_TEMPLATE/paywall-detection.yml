@@ -1,0 +1,53 @@
+name: Paywall detection problem
+description: A newspaper paywall was not detected, or the redirect did not appear when it should.
+title: "[Paywall] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Please do not include library card numbers, PINs, passwords, or other personal information.
+
+  - type: input
+    id: resource
+    attributes:
+      label: Newspaper or resource
+      placeholder: The New York Times
+    validations:
+      required: true
+
+  - type: input
+    id: library
+    attributes:
+      label: Library card
+      placeholder: San Francisco Public Library
+
+  - type: input
+    id: page_url
+    attributes:
+      label: Page where the problem happened
+      placeholder: https://www.example.com/article
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead?
+      placeholder: The article showed a paywall, but no Library Press Pass card appeared.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      value: |
+        - Extension version:
+        - Browser:
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have removed card numbers, PINs, passwords, and other personal information.
+          required: true

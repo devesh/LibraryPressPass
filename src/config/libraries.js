@@ -28,12 +28,12 @@
       access: [
         {
           provider: 'pressreader',
-                    url: 'https://www-pressreader-com.pasadena.idm.oclc.org/catalog',
+          url: 'https://www-pressreader-com.pasadena.idm.oclc.org/catalog',
           kind: 'portal'
         },
         {
           provider: 'pasadenastarnews',
-                    url: 'https://infoweb-newsbank-com.pasadena.idm.oclc.org/home',
+          url: 'https://infoweb-newsbank-com.pasadena.idm.oclc.org/home',
           kind: 'direct'
         }
       ]
@@ -57,12 +57,12 @@
       access: [
         {
           provider: 'nyt',
-                    url: 'https://www.pvld.org/nytimes',
+          url: 'https://www.pvld.org/nytimes',
           kind: 'portal'
         },
         {
           provider: 'pressreader',
-                    url: 'https://www.pvld.org/pressreader',
+          url: 'https://www.pvld.org/pressreader',
           kind: 'portal'
         }
       ]
@@ -77,17 +77,17 @@
       access: [
         {
           provider: 'nyt',
-                    url: 'https://ezproxy.sfpl.org/login/nyt',
+          url: 'https://ezproxy.sfpl.org/login/nyt',
           kind: 'direct'
         },
         {
           provider: 'wsj',
-                    url: 'https://ezproxy.sfpl.org/login?url=https://partner.wsj.com/p/1148200010/enter-redemption-code/P43606U85WE7',
+          url: 'https://ezproxy.sfpl.org/login?url=https://partner.wsj.com/p/1148200010/enter-redemption-code/P43606U85WE7',
           kind: 'direct'
         },
         {
           provider: 'pressreader',
-                    url: 'https://ezproxy.sfpl.org/login?url=https://pressreader.com',
+          url: 'https://ezproxy.sfpl.org/login?url=https://pressreader.com',
           kind: 'portal'
         },
         {
@@ -126,22 +126,22 @@
       access: [
         {
           provider: 'nyt',
-                    url: 'https://login.lapl.idm.oclc.org/login?url=https://ezmyaccount.nytimes.com/group-pass',
+          url: 'https://login.lapl.idm.oclc.org/login?url=https://ezmyaccount.nytimes.com/group-pass',
           kind: 'direct'
         },
         {
           provider: 'wsj',
-                    url: 'https://login.lapl.idm.oclc.org/login?url=https://partner.wsj.com/p/1148200010/enter-redemption-code/P243PJRHHM6A',
+          url: 'https://login.lapl.idm.oclc.org/login?url=https://partner.wsj.com/p/1148200010/enter-redemption-code/P243PJRHHM6A',
           kind: 'direct'
         },
         {
           provider: 'wapo',
-                    url: 'https://www.lapl.org/digital-library/washington-post',
+          url: 'https://www.lapl.org/digital-library/washington-post',
           kind: 'portal'
         },
         {
           provider: 'pressreader',
-                    url: 'https://www.lapl.org/digital-library/pressreader',
+          url: 'https://www.lapl.org/digital-library/pressreader',
           kind: 'portal'
         }
       ]
@@ -156,12 +156,12 @@
       access: [
         {
           provider: 'nyt',
-                    url: 'https://nytimes.com/subscription/redeem?campaignId=8JXJX&gift_code=98e471d27ef41b3b',
+          url: 'https://nytimes.com/subscription/redeem?campaignId=8JXJX&gift_code=98e471d27ef41b3b',
           kind: 'direct'
         },
         {
           provider: 'pressreader',
-                    url: 'https://www.pressreader.com/catalog',
+          url: 'https://www.pressreader.com/catalog',
           kind: 'portal'
         },
         {
@@ -182,22 +182,22 @@
       access: [
         {
           provider: 'nyt',
-                    url: 'https://login.ccclez.idm.oclc.org/login?url=https://ezmyaccount.nytimes.com/group-pass',
+          url: 'https://login.ccclez.idm.oclc.org/login?url=https://ezmyaccount.nytimes.com/group-pass',
           kind: 'direct'
         },
         {
           provider: 'wsj',
-                    url: 'https://login.ccclez.idm.oclc.org/login?url=https://partner.wsj.com/p/1148200010/enter-redemption-code/P12936XIIVDN',
+          url: 'https://login.ccclez.idm.oclc.org/login?url=https://partner.wsj.com/p/1148200010/enter-redemption-code/P12936XIIVDN',
           kind: 'direct'
         },
         {
           provider: 'wapo',
-                    url: 'https://www.washingtonpost.com/subscribe/signin/special-offers/?s_oe=SPECIALOFFER_CONTRACOSTACOUNTYLIBRARY',
+          url: 'https://www.washingtonpost.com/subscribe/signin/special-offers/?s_oe=SPECIALOFFER_CONTRACOSTACOUNTYLIBRARY',
           kind: 'direct'
         },
         {
           provider: 'pressreader',
-                    url: 'https://login.ccclez.idm.oclc.org/login?url=https://www.pressreader.com',
+          url: 'https://login.ccclez.idm.oclc.org/login?url=https://www.pressreader.com',
           kind: 'portal'
         },
         {
@@ -226,11 +226,11 @@
       shortName: 'Monterey',
       location: 'Monterey, CA',
       eResourcesUrl: 'https://monterey.gov/library/library_services/eresources.php',
-      extras: ['Monterey Herald obituary index', 'Libby', 'Palace Project', 'Ancestry Library', 'Tutor.com', 'Rosetta Stone'],
+      extras: ['Libby', 'Palace Project', 'Ancestry Library', 'Tutor.com', 'Rosetta Stone'],
       access: [
         {
           provider: 'nyt',
-                    url: 'https://monterey.gov/monterey_public_library/library_services/new_york_times.php',
+          url: 'https://monterey.gov/monterey_public_library/library_services/new_york_times.php',
           kind: 'portal'
         }
       ]
@@ -245,7 +245,7 @@
       access: [
         {
           provider: 'nyt',
-                    url: 'https://www.countyofmonterey.gov/government/departments-i-z/library/books-more/online-resources/online-resources-list',
+          url: 'https://www.countyofmonterey.gov/government/departments-i-z/library/books-more/online-resources/online-resources-list',
           kind: 'search'
         }
       ]
@@ -256,7 +256,7 @@
       shortName: 'Oceanside',
       location: 'Oceanside, CA',
       eResourcesUrl: 'https://www.oceansidelibrary.org/browse/learning-and-research/databases',
-      extras: ['California Digital Newspaper Collection'],
+      extras: [],
       access: []
     },
     {
@@ -265,7 +265,7 @@
       shortName: 'National City',
       location: 'National City, CA',
       eResourcesUrl: 'https://www.nationalcityca.gov/government/library/electronic-resources',
-      extras: ['New York Times (in-library)', 'Newspaper Source', 'Rosetta Stone'],
+      extras: ['Newspaper Source', 'Rosetta Stone'],
       access: [
         {
           provider: 'sdut',
@@ -285,12 +285,12 @@
       access: [
         {
           provider: 'nyt',
-                    url: 'https://nytimes.com/subscription/redeem/all-access?campaignId=89K8L&gift_code=45adbc3e1457c837',
+          url: 'https://nytimes.com/subscription/redeem/all-access?campaignId=89K8L&gift_code=45adbc3e1457c837',
           kind: 'direct'
         },
         {
           provider: 'pressreader',
-                    url: 'https://www.sdcl.org/resource/pressreader/',
+          url: 'https://www.sdcl.org/resource/pressreader/',
           kind: 'portal'
         },
         {
@@ -320,17 +320,17 @@
       access: [
         {
           provider: 'nyt',
-                    url: 'https://sccld.org/nyt-online/',
+          url: 'https://sccld.org/nyt-online/',
           kind: 'portal'
         },
         {
           provider: 'wsj',
-                    url: 'https://sccld.org/magazines-news/',
+          url: 'https://sccld.org/magazines-news/',
           kind: 'portal'
         },
         {
           provider: 'wapo',
-                    url: 'https://sccld.org/magazines-news/',
+          url: 'https://sccld.org/magazines-news/',
           kind: 'portal'
         }
       ]
@@ -345,12 +345,12 @@
       access: [
         {
           provider: 'nyt',
-                    url: 'https://www.nytimes.com/subscription/redeem?campaignId=8JXJX&gift_code=98e471d27ef41b3b',
+          url: 'https://www.nytimes.com/subscription/redeem?campaignId=8JXJX&gift_code=98e471d27ef41b3b',
           kind: 'direct'
         },
         {
           provider: 'pressreader',
-                    url: 'https://www.pressreader.com/catalog',
+          url: 'https://www.pressreader.com/catalog',
           kind: 'portal'
         }
       ]
@@ -381,22 +381,22 @@
       access: [
         {
           provider: 'nyt',
-                    url: 'https://services.berkeleypubliclibrary.org/nytimes_access.php',
+          url: 'https://services.berkeleypubliclibrary.org/nytimes_access.php',
           kind: 'direct'
         },
         {
           provider: 'wsj',
-                    url: 'https://services.berkeleypubliclibrary.org/wsj_access.php',
+          url: 'https://services.berkeleypubliclibrary.org/wsj_access.php',
           kind: 'direct'
         },
         {
           provider: 'wapo',
-                    url: 'https://www.washingtonpost.com/subscribe/signin/special-offers?s_oe=SPECIALOFFER_BERKELEYPL',
+          url: 'https://www.washingtonpost.com/subscribe/signin/special-offers?s_oe=SPECIALOFFER_BERKELEYPL',
           kind: 'direct'
         },
         {
           provider: 'sfchronicle',
-                    url: 'https://www.berkeleypubliclibrary.org/enewspapers-magazines-comics',
+          url: 'https://www.berkeleypubliclibrary.org/enewspapers-magazines-comics',
           kind: 'search'
         }
       ]
@@ -411,12 +411,12 @@
       access: [
         {
           provider: 'nyt',
-                    url: 'https://oaklandlibrary.org/nytimes',
+          url: 'https://oaklandlibrary.org/nytimes',
           kind: 'portal'
         },
         {
           provider: 'wsj',
-                    url: 'https://partner.wsj.com/p/1148200010/enter-redemption-code/P4286TEHHRR4',
+          url: 'https://partner.wsj.com/p/1148200010/enter-redemption-code/P4286TEHHRR4',
           kind: 'direct'
         },
         {
@@ -437,7 +437,7 @@
       access: [
         {
           provider: 'nyt',
-                    url: 'https://library.mountainview.gov/borrow/magazines-newspapers/new-york-times-online',
+          url: 'https://library.mountainview.gov/borrow/magazines-newspapers/new-york-times-online',
           kind: 'portal'
         }
       ]
@@ -452,7 +452,7 @@
       access: [
         {
           provider: 'nyt',
-                    url: 'https://www.library.sunnyvale.ca.gov/books-more/eresources-by-subject/newspapers-magazines',
+          url: 'https://www.library.sunnyvale.ca.gov/books-more/eresources-by-subject/newspapers-magazines',
           kind: 'search'
         }
       ]
@@ -467,17 +467,17 @@
       access: [
         {
           provider: 'nyt',
-                    url: 'https://pacl.idm.oclc.org/login/NYT',
+          url: 'https://pacl.idm.oclc.org/login/NYT',
           kind: 'direct'
         },
         {
           provider: 'wsj',
-                    url: 'https://pacl.idm.oclc.org/login/wsj',
+          url: 'https://pacl.idm.oclc.org/login/wsj',
           kind: 'direct'
         },
         {
           provider: 'pressreader',
-                    url: 'https://pacl.idm.oclc.org/login?url=https://www.pressreader.com/',
+          url: 'https://pacl.idm.oclc.org/login?url=https://www.pressreader.com/',
           kind: 'portal'
         }
       ]
@@ -492,7 +492,7 @@
       access: [
         {
           provider: 'nyt',
-                    url: 'https://www.nytimes.com/subscription/redeem?campaignId=8JXJX&gift_code=98e471d27ef41b3b',
+          url: 'https://www.nytimes.com/subscription/redeem?campaignId=8JXJX&gift_code=98e471d27ef41b3b',
           kind: 'direct'
         },
         {
@@ -513,7 +513,7 @@
       access: [
         {
           provider: 'nyt',
-                    url: 'https://sdpl.idm.oclc.org/login?url=https://ezmyaccount.nytimes.com/grouppass/redir',
+          url: 'https://sdpl.idm.oclc.org/login?url=https://ezmyaccount.nytimes.com/grouppass/redir',
           kind: 'direct'
         },
         {
@@ -534,7 +534,7 @@
       access: [
         {
           provider: 'nyt',
-                    url: 'https://hbpl.libguides.com/nyt',
+          url: 'https://hbpl.libguides.com/nyt',
           kind: 'portal'
         }
       ]
@@ -549,12 +549,12 @@
       access: [
         {
           provider: 'nyt',
-                    url: 'https://marinet.lib.ca.us/screens/resources_nyt.html',
+          url: 'https://marinet.lib.ca.us/screens/resources_nyt.html',
           kind: 'portal'
         },
         {
           provider: 'wapo',
-                    url: 'https://marinlibrary.org/washpost/',
+          url: 'https://marinlibrary.org/washpost/',
           kind: 'portal'
         },
         {

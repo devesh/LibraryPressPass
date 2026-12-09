@@ -2,17 +2,20 @@
   if (typeof module === 'object' && module.exports) {
     module.exports = factory(
       require('../config/newspapers.js'),
-      require('../config/libraries.js')
+      require('../config/libraries.js'),
+      require('../config/services.js')
     );
   } else {
     root.LibraryAccessCatalog = factory(
       root.LibraryAccessNewspapers,
-      root.LibraryAccessLibraries
+      root.LibraryAccessLibraries,
+      root.LibraryAccessServices
     );
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (NEWSPAPERS, LIBRARIES) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (NEWSPAPERS, LIBRARIES, SERVICES) {
   const newspaperById = new Map(NEWSPAPERS.map((newspaper) => [newspaper.id, newspaper]));
   const libraryById = new Map(LIBRARIES.map((library) => [library.id, library]));
+  const serviceByLabel = new Map((SERVICES || []).map((service) => [service.label, service]));
 
   function normalizeHostname(hostname) {
     return String(hostname || '')
@@ -80,6 +83,10 @@
     return explicit || getProviderLabel(access.provider);
   }
 
+  function getServiceDefinition(label) {
+    return serviceByLabel.get(label) || { label, category: 'library' };
+  }
+
   function getLibraryLabels(library) {
     const labels = [];
     const seen = new Set();
@@ -104,9 +111,9 @@
   function summarizeAccess(libraryIds) {
     const summary = new Map();
 
-    function add(key, label, libraryId, type) {
+    function add(key, label, libraryId, type, category) {
       if (!summary.has(key)) {
-        summary.set(key, { key, label, type, count: 0, libraryIds: [] });
+        summary.set(key, { key, label, type, category: category || null, count: 0, libraryIds: [] });
       }
       const item = summary.get(key);
       if (!item.libraryIds.includes(libraryId)) {
@@ -121,13 +128,20 @@
         const key = access.provider;
         if (seenInLibrary.has(key)) continue;
         seenInLibrary.add(key);
-        add(key, getProviderLabel(key), library.id, key === 'pressreader' ? 'service' : 'newspaper');
+        add(
+          key,
+          getProviderLabel(key),
+          library.id,
+          key === 'pressreader' ? 'service' : 'newspaper',
+          key === 'pressreader' ? 'library' : null
+        );
       }
       for (const extra of library.extras || []) {
         const key = `extra:${extra}`;
         if (seenInLibrary.has(key)) continue;
         seenInLibrary.add(key);
-        add(key, extra, library.id, 'service');
+        const service = getServiceDefinition(extra);
+        add(key, extra, library.id, 'service', service.category);
       }
     }
 
@@ -137,6 +151,7 @@
   return {
     NEWSPAPERS,
     LIBRARIES,
+    SERVICES: SERVICES || [],
     normalizeHostname,
     getNewspaperById,
     getLibraryById,
@@ -144,6 +159,7 @@
     getLibrariesByIds,
     getProviderLabel,
     getAccessLabel,
+    getServiceDefinition,
     getLibraryLabels,
     summarizeAccess
   };

@@ -293,6 +293,13 @@
         .ghost { border-color: transparent; background: transparent; color: #5c706d; }
         .secondary:hover, .secondary:focus-visible, .ghost:hover, .ghost:focus-visible { background: #eff3ef; outline: none; }
         .countdown { margin-top: 10px; color: #6b7c79; font-size: 12px; min-height: 17px; }
+        .report-link {
+          margin: 2px 0 0; padding: 0; border: 0; background: transparent;
+          color: #0d5b55; font: inherit; font-size: 11.5px; font-weight: 650;
+          text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+        }
+        .report-link:hover, .report-link:focus-visible { color: #083f3b; outline: none; }
+        .report-link:disabled { opacity: .6; cursor: default; }
         details { margin-top: 10px; color: #526663; }
         summary { cursor: pointer; font-size: 12px; font-weight: 650; }
         ul { margin: 8px 0 0; padding-left: 18px; }
@@ -317,6 +324,7 @@
           <button class="ghost" type="button">Stay here</button>
         </div>
         <p class="countdown" aria-live="polite"></p>
+        <button class="report-link" type="button">Report a problem</button>
         <details class="alternatives" hidden>
           <summary>Other access options</summary>
           <ul></ul>
@@ -334,6 +342,7 @@
     const stay = shadow.querySelector('.ghost');
     const close = shadow.querySelector('.close');
     const countdown = shadow.querySelector('.countdown');
+    const reportLink = shadow.querySelector('.report-link');
     const alternatives = shadow.querySelector('.alternatives');
     const alternativeList = shadow.querySelector('.alternatives ul');
 
@@ -390,7 +399,7 @@
         updateCountdown();
       }, 1000);
     } else {
-      countdown.textContent = 'Use the button below when you are ready.';
+      countdown.hidden = true;
     }
 
     primary.addEventListener('click', () => go(best.url));
@@ -402,6 +411,37 @@
     });
     stay.addEventListener('click', dismiss);
     close.addEventListener('click', dismiss);
+    reportLink.addEventListener('click', () => {
+      paused = true;
+      clearTimer();
+      updateCountdown();
+      reportLink.disabled = true;
+      reportLink.textContent = 'Opening report\u2026';
+      try {
+        chrome.runtime.sendMessage(
+          {
+            type: 'library-press-pass:open-report',
+            issueType: 'paywall-detection',
+            newspaperId: newspaper.id,
+            libraryId: best.libraryId,
+            url: location.href,
+            accessUrl: best.url
+          },
+          (response) => {
+            if (chrome.runtime.lastError || !response || !response.opened) {
+              reportLink.disabled = false;
+              reportLink.textContent = 'Report a problem';
+              countdown.textContent = 'Could not open the report page.';
+              return;
+            }
+            countdown.textContent = 'Report opened in a new tab.';
+          }
+        );
+      } catch {
+        reportLink.disabled = false;
+        reportLink.textContent = 'Report a problem';
+      }
+    });
 
     card.addEventListener('mouseenter', () => {
       paused = true;

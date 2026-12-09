@@ -234,7 +234,11 @@ h2 {
   line-height: 1.4;
 }
 
-.chip.service { background: var(--orange-soft); color: #8c5024; }
+.chip.service { background: #eef5f0; color: #315c56; }
+.chip.paid { background: var(--orange-soft); color: #8c5024; }
+.chip.library { background: #e8f2ed; color: #2f5b54; }
+.chip.free { background: #eef1f6; color: #455c78; }
+.chip.note { background: #f2efe7; color: #6c6252; }
 .chip.count { background: var(--green); color: white; }
 
 .library-order {

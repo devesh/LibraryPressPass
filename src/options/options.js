@@ -21,6 +21,7 @@
   const resetButton = document.getElementById('reset-settings');
   const permissionCopy = document.getElementById('permission-copy');
   const requestPermissions = document.getElementById('request-permissions');
+  const reportIssue = document.getElementById('report-issue');
   const status = document.getElementById('status');
 
   const newspaperOrigins = permissionsApi.originsForNewspapers(catalog.NEWSPAPERS);
@@ -41,6 +42,12 @@
       showStatus(granted ? 'Newspaper access granted' : 'Access was not granted');
       refreshPermissionState();
     });
+  });
+
+  reportIssue.addEventListener('click', () => {
+    const url = chrome.runtime.getURL('report/report.html');
+    if (chrome.tabs && chrome.tabs.create) chrome.tabs.create({ url });
+    else window.open(url, '_blank', 'noopener');
   });
 
   searchInput.addEventListener('input', () => {
@@ -185,7 +192,8 @@
         chips.append(element('span', 'chip', catalog.getAccessLabel(access)));
       }
       for (const extra of library.extras || []) {
-        chips.append(element('span', 'chip service', extra));
+        const service = catalog.getServiceDefinition(extra);
+        chips.append(element('span', `chip service ${service.category}`, extra));
       }
       if (chips.childElementCount) main.append(chips);
 
@@ -221,18 +229,19 @@
 
     const summary = catalog.summarizeAccess(state.settings.libraries);
     const groups = [
-      { type: 'newspaper', title: 'Newspapers' },
-      { type: 'service', title: 'Other online resources' }
+      { title: 'Newspapers', match: (item) => item.type === 'newspaper' },
+      { title: 'Resources that normally cost money', match: (item) => item.category === 'paid' },
+      { title: 'Library-only services', match: (item) => item.category === 'library' }
     ];
 
     for (const group of groups) {
-      const items = summary.filter((item) => item.type === group.type);
+      const items = summary.filter(group.match);
       if (!items.length) continue;
       const wrapper = element('div', 'summary-group');
       wrapper.append(element('h3', '', group.title));
       const chips = element('div', 'chips');
       for (const item of items) {
-        const chip = element('span', 'chip', item.count > 1 ? `${item.label} \u00b7 ${item.count}` : item.label);
+        const chip = element('span', `chip ${item.category || ''}`, item.count > 1 ? `${item.label} \u00b7 ${item.count}` : item.label);
         const names = item.libraryIds
           .map((id) => catalog.getLibraryById(id))
           .filter(Boolean)

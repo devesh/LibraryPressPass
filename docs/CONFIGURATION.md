@@ -1,9 +1,10 @@
 # Configuring Library Press Pass
 
-There are two catalog files. Both are plain JavaScript arrays, so they work in the browser and in Node tests without a bundler.
+There are three catalog files. They are plain JavaScript arrays, so they work in the browser and in Node tests without a bundler.
 
 - `src/config/newspapers.js` describes newspaper sites and paywall clues.
 - `src/config/libraries.js` describes library cards and their access pages.
+- `src/config/services.js` classifies non-newspaper resources as paid products or library-only services.
 
 After editing either file, run:
 
@@ -99,7 +100,7 @@ Add an entry to `src/config/libraries.js`:
   shortName: 'Example Library',
   location: 'Example, CA',
   eResourcesUrl: 'https://example.gov/library/e-resources',
-  extras: ['Consumer Reports', 'Rosetta Stone', 'Libby magazines'],
+  extras: ['Example Paid Resource', 'Example Library Service'],
   access: [
     {
       provider: 'nyt',
@@ -125,7 +126,7 @@ Add an entry to `src/config/libraries.js`:
 | `shortName` | yes | Compact label used in the redirect card and priority list. |
 | `location` | yes | City or county shown under the library name. |
 | `eResourcesUrl` | yes | The library's newspaper/database landing page. Used for the fallback route. |
-| `extras` | no | Other paid online resources to show in the options summary, such as `Consumer Reports`, `Rosetta Stone`, or `LinkedIn Learning`. |
+| `extras` | no | Other online resources to show in the options summary. Each label must be classified in `services.js`. |
 | `access` | yes | Ordered access points for that card. It may be empty. |
 
 ### Access fields
@@ -171,18 +172,30 @@ If two cards provide the same provider and URL, the router keeps only the first 
 
 ### Other online resources
 
-`extras` is for resources that normally require a paid subscription but are included with a library card. Add short, recognizable labels:
+`extras` holds non-newspaper online resources included with a card. It can include commercial products and library-only services:
 
 ```js
 extras: [
-  'Consumer Reports',
-  'Rosetta Stone',
-  'LinkedIn Learning',
-  'Kanopy'
+  'Example Paid Resource',
+  'Example Library Service'
 ]
 ```
 
-The options page groups these under **Other online resources** and shows a count when several selected cards include the same resource. Keep the list to resources you can verify on the library's own site; offerings change frequently.
+Labels are classified in `src/config/services.js`:
+
+```js
+[
+  { label: 'Example Paid Resource', category: 'paid' },
+  { label: 'Example Library Service', category: 'library' }
+]
+```
+
+Available categories are:
+
+- `paid` - a commercial product that normally has a subscription price.
+- `library` - a service that is only usable through a library card or library-provided platform.
+
+The options page groups these as **Resources that normally cost money** and **Library-only services**. It shows a count when several selected cards include the same item. Keep the list to resources you can verify on the library's own site; offerings change frequently. Add every new label to `services.js` - the tests fail when a label is unclassified.
 
 ### Adding another provider
 
@@ -208,6 +221,7 @@ The test suite checks:
 - Direct routes outrank search pages.
 - Library priority is respected.
 - PressReader fallback works.
+- Every extra resource has an explicit classification.
 - Paywall scoring rejects weak matches.
 
 Run:
