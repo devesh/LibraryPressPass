@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Library Press Pass</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="mark" aria-hidden="true">LP</div>
+      <div>
+        <h1>Library Press Pass</h1>
+        <p id="subtitle">Checking this page&hellip;</p>
+      </div>
+    </header>
+
+    <main>
+      <section id="current-card" class="card">
+        <div class="site-row">
+          <strong id="paper-name">Current site</strong>
+          <span id="site-host" class="host"></span>
+        </div>
+        <div id="permission-area"></div>
+        <div id="route-area" class="route-area"></div>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <strong>Library cards</strong>
+          <span id="card-count" class="pill">0 selected</span>
+        </div>
+        <p id="cards-hint" class="muted"></p>
+        <button id="manage-cards" class="text-button" type="button">Choose library cards</button>
+      </section>
+    </main>
+
+    <footer>
+      <span>No card numbers are stored.</span>
+      <button id="open-options" class="text-button" type="button">Settings</button>
+    </footer>
+
+    <script src="../config/newspapers.js"></script>
+    <script src="../config/libraries.js"></script>
+    <script src="../shared/catalog.js"></script>
+    <script src="../shared/router.js"></script>
+    <script src="../shared/settings.js"></script>
+    <script src="../shared/permissions.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Library Press Pass",
+  "version": "1.0.0",
+  "description": "Redirects newspaper paywalls to access pages from the library cards you already have.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [],
+  "background": {
+    "scripts": [
+      "config/newspapers.js",
+      "config/libraries.js",
+      "shared/catalog.js",
+      "shared/router.js",
+      "shared/settings.js",
+      "background.js"
+    ]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "library-press-pass@local.example",
+      "strict_min_version": "115.0"
+    }
+  },
+  "action": {
+    "default_title": "Library Press Pass",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [],
+      "js": [
+        "config/newspapers.js",
+        "config/libraries.js",
+        "shared/catalog.js",
+        "shared/paywall-heuristics.js",
+        "content/paywall.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

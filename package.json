@@ -1,0 +1,14 @@
+{
+  "name": "library-press-pass",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Chrome/Firefox extension that redirects newspaper paywalls to library-provided access pages.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "check": "npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

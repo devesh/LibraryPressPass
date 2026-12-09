@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Library Press Pass settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="mark" aria-hidden="true">LP</div>
+      <div class="hero-copy">
+        <p class="eyebrow">Library Press Pass</p>
+        <h1>Your library cards, one press pass.</h1>
+        <p>Choose every card you have. The extension will summarize what they unlock and route newspaper paywalls to the right access page.</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel library-panel" aria-labelledby="libraries-heading">
+        <div class="panel-heading">
+          <div>
+            <h2 id="libraries-heading">Library cards</h2>
+            <p>All of these are in your list. Select the ones you actually hold.</p>
+          </div>
+          <span id="selected-count" class="count-pill">0 selected</span>
+        </div>
+
+        <label class="search">
+          <span class="sr-only">Search libraries</span>
+          <input id="library-search" type="search" placeholder="Search by library, city, or service&hellip;" autocomplete="off" />
+        </label>
+
+        <div id="library-list" class="library-list"></div>
+        <p id="no-results" class="no-results" hidden>No libraries match that search.</p>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel access-panel" aria-labelledby="access-heading">
+          <div class="panel-heading compact">
+            <div>
+              <h2 id="access-heading">What you can read</h2>
+              <p>Based on the cards you selected.</p>
+            </div>
+          </div>
+          <div id="access-summary" class="summary"></div>
+        </section>
+
+        <section class="panel priority-panel" aria-labelledby="priority-heading">
+          <div class="panel-heading compact">
+            <div>
+              <h2 id="priority-heading">Priority order</h2>
+              <p>When several cards offer the same paper, the first one wins.</p>
+            </div>
+          </div>
+          <ol id="priority-list" class="priority-list"></ol>
+        </section>
+
+        <section class="panel settings-panel" aria-labelledby="settings-heading">
+          <div class="panel-heading compact">
+            <div>
+              <h2 id="settings-heading">Paywall behavior</h2>
+              <p>Applies on catalogued newspaper sites.</p>
+            </div>
+          </div>
+
+          <label class="setting-row">
+            <span>
+              <strong>Redirect automatically</strong>
+              <small>Show a short countdown that you can cancel.</small>
+            </span>
+            <input id="auto-redirect" type="checkbox" />
+          </label>
+
+          <label class="setting-row">
+            <span>
+              <strong>Countdown length</strong>
+              <small>Used only when automatic redirect is on.</small>
+            </span>
+            <select id="redirect-delay">
+              <option value="3">3 seconds</option>
+              <option value="5">5 seconds</option>
+              <option value="10">10 seconds</option>
+            </select>
+          </label>
+
+          <div class="permission-row">
+            <span>
+              <strong>Newspaper site access</strong>
+              <small id="permission-copy">Checking access&hellip;</small>
+            </span>
+            <button id="request-permissions" class="permission-button" type="button" hidden>Grant access</button>
+          </div>
+
+          <div class="reset-row">
+            <button id="reset-settings" class="danger-button" type="button">Clear cards and settings</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      <p>Access links were checked against library websites in December 2026. Library offerings change; each card links to its own e-resources page.</p>
+      <p>This extension stores only your library selections and preferences. It never asks for or stores card numbers, PINs, or passwords.</p>
+    </footer>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <script src="../config/newspapers.js"></script>
+    <script src="../config/libraries.js"></script>
+    <script src="../shared/catalog.js"></script>
+    <script src="../shared/settings.js"></script>
+    <script src="../shared/permissions.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
