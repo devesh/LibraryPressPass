@@ -140,7 +140,7 @@
       library.name,
       library.location,
       ...(library.extras || []),
-      ...(library.access || []).map((access) => access.label)
+      ...(library.access || []).map((access) => catalog.getAccessLabel(access))
     ]
       .join(' ')
       .toLowerCase();
@@ -182,7 +182,7 @@
 
       const chips = element('div', 'chips');
       for (const access of library.access || []) {
-        chips.append(element('span', 'chip', access.label));
+        chips.append(element('span', 'chip', catalog.getAccessLabel(access)));
       }
       for (const extra of library.extras || []) {
         chips.append(element('span', 'chip service', extra));
@@ -222,7 +222,7 @@
     const summary = catalog.summarizeAccess(state.settings.libraries);
     const groups = [
       { type: 'newspaper', title: 'Newspapers' },
-      { type: 'service', title: 'Other services' }
+      { type: 'service', title: 'Other online resources' }
     ];
 
     for (const group of groups) {

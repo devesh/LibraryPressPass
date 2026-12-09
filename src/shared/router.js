@@ -41,7 +41,7 @@
           libraryName: library.name,
           libraryShortName: library.shortName,
           provider: access.provider,
-          label: access.label,
+          label: catalog.getAccessLabel(access),
           url: access.url,
           kind,
           rank: KIND_RANK[kind] ?? KIND_RANK.portal,

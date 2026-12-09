@@ -10,16 +10,16 @@ It does not bypass paywalls. It sends you to the legitimate access page your lib
 - Uses the library cards you selected to find a matching access page.
 - Ranks direct newspaper access ahead of database portals, then follows your library priority order.
 - Shows a short, cancellable countdown before redirecting. Automatic redirects can be turned off.
-- Summarizes the newspapers and other services your selected cards unlock.
+- Summarizes the newspapers and other online resources your selected cards unlock.
 - Never asks for or stores card numbers, PINs, or passwords.
 
 ## Your library cards
 
-The catalog starts with these 25 libraries:
+The catalog starts with these 24 library cards:
 
-Pasadena Public Library, Japan Foundation Library, Palos Verdes Library District, San Francisco Public Library, Los Angeles Public Library, Long Beach Public Library, Contra Costa County Library, Monterey Public Library, Monterey County Free Libraries, Oceanside Public Library, National City Public Library, San Diego County Library, Cupertino Library, Los Altos Library, Santa Monica Public Library, Irvine Public Library, Berkeley Public Library, Oakland Public Library, Mountain View Public Library, Sunnyvale Public Library, Palo Alto City Library, Riverside Public Library, San Diego Public Library, Huntington Beach Public Library, and Marin County Free Library.
+Pasadena Public Library, Japan Foundation Library, Palos Verdes Library District, San Francisco Public Library, Los Angeles Public Library, Long Beach Public Library, Contra Costa County Library, Monterey Public Library, Monterey County Free Libraries, Oceanside Public Library, National City Public Library, San Diego County Library, Santa Clara County Library District, Santa Monica Public Library, Irvine Public Library, Berkeley Public Library, Oakland Public Library, Mountain View Public Library, Sunnyvale Public Library, Palo Alto City Library, Riverside Public Library, San Diego Public Library, Huntington Beach Public Library, and Marin County Free Library.
 
-Cupertino and Los Altos both use Santa Clara County Library District access. The options page shows each card separately, and the router deduplicates identical access URLs.
+The Santa Clara County Library District entry covers both Cupertino Library and Los Altos Library, because they use the same library card. Cards are modeled at the card level rather than per branch.
 
 ## Install
 
@@ -39,7 +39,7 @@ Cupertino and Los Altos both use Santa Clara County Library District access. The
 
 For a permanent Firefox install, the build needs to be signed through addons.mozilla.org. The Firefox manifest already includes a Gecko extension ID.
 
-After installing, open the extension settings and select every library card you hold. The options page immediately shows the newspapers and services those cards unlock, and lets you reorder cards when more than one library offers the same paper.
+After installing, open the extension settings and select every library card you hold. The options page immediately shows the newspapers and online resources those cards unlock, and lets you reorder cards when more than one library offers the same paper.
 
 ## Supported newspapers
 
@@ -67,6 +67,29 @@ The initial newspaper catalog covers:
 - Chicago Tribune
 
 PressReader coverage varies by library and by title. The access summary is deliberately based on what a library's page advertises, not on the assumption that every PressReader title is available at every library.
+
+## Other online resources
+
+The access summary also lists paid online resources that come with a card, separate from newspapers and magazines. Examples currently in the catalog include:
+
+- Consumer Reports
+- Rosetta Stone
+- Mango Languages
+- LinkedIn Learning
+- Kanopy
+- hoopla
+- JSTOR
+- Ancestry Library
+- Flipster
+- Creativebug
+- LearningExpress
+- Tutor.com and Brainfuse
+- Udemy
+- Morningstar and Value Line
+- Pronunciator
+- O'Reilly Learning
+
+Availability is per card and changes over time. The options page shows the union of everything your selected cards unlock, with counts when more than one card provides the same resource. This catalog is informational; the extension's redirect behavior is focused on newspaper paywalls.
 
 ## How access is chosen
 

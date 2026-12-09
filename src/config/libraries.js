@@ -24,18 +24,16 @@
       shortName: 'Pasadena',
       location: 'Pasadena, CA',
       eResourcesUrl: 'https://www.cityofpasadena.net/library/research/',
-      extras: ['Libby magazines', 'hoopla'],
+      extras: ['Libby magazines', 'hoopla', 'Consumer Reports', 'Kanopy', 'Freegal', 'Palace Project', 'ComicsPlus', 'LOTE4Kids', 'myfilmfriend'],
       access: [
         {
           provider: 'pressreader',
-          label: 'PressReader',
-          url: 'https://www-pressreader-com.pasadena.idm.oclc.org/catalog',
+                    url: 'https://www-pressreader-com.pasadena.idm.oclc.org/catalog',
           kind: 'portal'
         },
         {
           provider: 'pasadenastarnews',
-          label: 'Pasadena Star-News',
-          url: 'https://infoweb-newsbank-com.pasadena.idm.oclc.org/home',
+                    url: 'https://infoweb-newsbank-com.pasadena.idm.oclc.org/home',
           kind: 'direct'
         }
       ]
@@ -55,18 +53,16 @@
       shortName: 'Palos Verdes',
       location: 'Palos Verdes, CA',
       eResourcesUrl: 'https://www.pvld.org/databases',
-      extras: ['ProQuest historical newspapers'],
+      extras: ['ProQuest historical newspapers', 'Consumer Reports', 'Mango Languages', 'Kanopy', 'hoopla', 'JSTOR', 'Morningstar', 'Value Line', 'Tutor.com', 'ComicsPlus', 'Ancestry Library', 'Libby'],
       access: [
         {
           provider: 'nyt',
-          label: 'New York Times',
-          url: 'https://www.pvld.org/nytimes',
+                    url: 'https://www.pvld.org/nytimes',
           kind: 'portal'
         },
         {
           provider: 'pressreader',
-          label: 'PressReader',
-          url: 'https://www.pvld.org/pressreader',
+                    url: 'https://www.pvld.org/pressreader',
           kind: 'portal'
         }
       ]
@@ -77,24 +73,21 @@
       shortName: 'SF Public Library',
       location: 'San Francisco, CA',
       eResourcesUrl: 'https://sfpl.org/research-learn/elibrary/emagazines-enews',
-      extras: ['ProQuest news'],
+      extras: ['ProQuest news', 'Rosetta Stone', 'Mango Languages', 'LinkedIn Learning', 'Consumer Reports', 'Flipster', 'hoopla'],
       access: [
         {
           provider: 'nyt',
-          label: 'New York Times',
-          url: 'https://ezproxy.sfpl.org/login/nyt',
+                    url: 'https://ezproxy.sfpl.org/login/nyt',
           kind: 'direct'
         },
         {
           provider: 'wsj',
-          label: 'Wall Street Journal',
-          url: 'https://ezproxy.sfpl.org/login?url=https://partner.wsj.com/p/1148200010/enter-redemption-code/P43606U85WE7',
+                    url: 'https://ezproxy.sfpl.org/login?url=https://partner.wsj.com/p/1148200010/enter-redemption-code/P43606U85WE7',
           kind: 'direct'
         },
         {
           provider: 'pressreader',
-          label: 'PressReader',
-          url: 'https://ezproxy.sfpl.org/login?url=https://pressreader.com',
+                    url: 'https://ezproxy.sfpl.org/login?url=https://pressreader.com',
           kind: 'portal'
         },
         {
@@ -129,30 +122,26 @@
       shortName: 'LA Public Library',
       location: 'Los Angeles, CA',
       eResourcesUrl: 'https://www.lapl.org/digital-library/newspapers-magazines',
-      extras: [],
+      extras: ['Mango Languages', 'LinkedIn Learning', 'Coursera', 'Kanopy', 'hoopla', 'Libby'],
       access: [
         {
           provider: 'nyt',
-          label: 'New York Times',
-          url: 'https://login.lapl.idm.oclc.org/login?url=https://ezmyaccount.nytimes.com/group-pass',
+                    url: 'https://login.lapl.idm.oclc.org/login?url=https://ezmyaccount.nytimes.com/group-pass',
           kind: 'direct'
         },
         {
           provider: 'wsj',
-          label: 'Wall Street Journal',
-          url: 'https://login.lapl.idm.oclc.org/login?url=https://partner.wsj.com/p/1148200010/enter-redemption-code/P243PJRHHM6A',
+                    url: 'https://login.lapl.idm.oclc.org/login?url=https://partner.wsj.com/p/1148200010/enter-redemption-code/P243PJRHHM6A',
           kind: 'direct'
         },
         {
           provider: 'wapo',
-          label: 'Washington Post',
-          url: 'https://www.lapl.org/digital-library/washington-post',
+                    url: 'https://www.lapl.org/digital-library/washington-post',
           kind: 'portal'
         },
         {
           provider: 'pressreader',
-          label: 'PressReader',
-          url: 'https://www.lapl.org/digital-library/pressreader',
+                    url: 'https://www.lapl.org/digital-library/pressreader',
           kind: 'portal'
         }
       ]
@@ -163,18 +152,16 @@
       shortName: 'Long Beach',
       location: 'Long Beach, CA',
       eResourcesUrl: 'https://longbeach.gov/library/digital-resources/',
-      extras: [],
+      extras: ['Consumer Reports', 'LinkedIn Learning', 'Mango Languages', 'Kanopy', 'hoopla', 'Udemy', 'Creativebug', 'LearningExpress', 'Brainfuse', 'Ancestry Library', 'Libby'],
       access: [
         {
           provider: 'nyt',
-          label: 'New York Times',
-          url: 'https://nytimes.com/subscription/redeem?campaignId=8JXJX&gift_code=98e471d27ef41b3b',
+                    url: 'https://nytimes.com/subscription/redeem?campaignId=8JXJX&gift_code=98e471d27ef41b3b',
           kind: 'direct'
         },
         {
           provider: 'pressreader',
-          label: 'PressReader',
-          url: 'https://www.pressreader.com/catalog',
+                    url: 'https://www.pressreader.com/catalog',
           kind: 'portal'
         },
         {
@@ -191,30 +178,26 @@
       shortName: 'Contra Costa',
       location: 'Contra Costa County, CA',
       eResourcesUrl: 'https://ccclib.org/resources-types/newspapers/',
-      extras: ['NewsBank local papers'],
+      extras: ['NewsBank local papers', 'Consumer Reports', 'NYT Cooking', 'LinkedIn Learning'],
       access: [
         {
           provider: 'nyt',
-          label: 'New York Times',
-          url: 'https://login.ccclez.idm.oclc.org/login?url=https://ezmyaccount.nytimes.com/group-pass',
+                    url: 'https://login.ccclez.idm.oclc.org/login?url=https://ezmyaccount.nytimes.com/group-pass',
           kind: 'direct'
         },
         {
           provider: 'wsj',
-          label: 'Wall Street Journal',
-          url: 'https://login.ccclez.idm.oclc.org/login?url=https://partner.wsj.com/p/1148200010/enter-redemption-code/P12936XIIVDN',
+                    url: 'https://login.ccclez.idm.oclc.org/login?url=https://partner.wsj.com/p/1148200010/enter-redemption-code/P12936XIIVDN',
           kind: 'direct'
         },
         {
           provider: 'wapo',
-          label: 'Washington Post',
-          url: 'https://www.washingtonpost.com/subscribe/signin/special-offers/?s_oe=SPECIALOFFER_CONTRACOSTACOUNTYLIBRARY',
+                    url: 'https://www.washingtonpost.com/subscribe/signin/special-offers/?s_oe=SPECIALOFFER_CONTRACOSTACOUNTYLIBRARY',
           kind: 'direct'
         },
         {
           provider: 'pressreader',
-          label: 'PressReader',
-          url: 'https://login.ccclez.idm.oclc.org/login?url=https://www.pressreader.com',
+                    url: 'https://login.ccclez.idm.oclc.org/login?url=https://www.pressreader.com',
           kind: 'portal'
         },
         {
@@ -243,12 +226,11 @@
       shortName: 'Monterey',
       location: 'Monterey, CA',
       eResourcesUrl: 'https://monterey.gov/library/library_services/eresources.php',
-      extras: ['Monterey Herald obituary index'],
+      extras: ['Monterey Herald obituary index', 'Libby', 'Palace Project', 'Ancestry Library', 'Tutor.com', 'Rosetta Stone'],
       access: [
         {
           provider: 'nyt',
-          label: 'New York Times',
-          url: 'https://monterey.gov/monterey_public_library/library_services/new_york_times.php',
+                    url: 'https://monterey.gov/monterey_public_library/library_services/new_york_times.php',
           kind: 'portal'
         }
       ]
@@ -259,12 +241,11 @@
       shortName: 'Monterey County',
       location: 'Monterey County, CA',
       eResourcesUrl: 'https://www.countyofmonterey.gov/government/departments-i-z/library/books-more/online-resources/online-resources-list',
-      extras: [],
+      extras: ['Consumer Reports'],
       access: [
         {
           provider: 'nyt',
-          label: 'New York Times',
-          url: 'https://www.countyofmonterey.gov/government/departments-i-z/library/books-more/online-resources/online-resources-list',
+                    url: 'https://www.countyofmonterey.gov/government/departments-i-z/library/books-more/online-resources/online-resources-list',
           kind: 'search'
         }
       ]
@@ -284,7 +265,7 @@
       shortName: 'National City',
       location: 'National City, CA',
       eResourcesUrl: 'https://www.nationalcityca.gov/government/library/electronic-resources',
-      extras: ['New York Times (in-library)', 'Newspaper Source'],
+      extras: ['New York Times (in-library)', 'Newspaper Source', 'Rosetta Stone'],
       access: [
         {
           provider: 'sdut',
@@ -300,18 +281,16 @@
       shortName: 'San Diego County',
       location: 'San Diego County, CA',
       eResourcesUrl: 'https://www.sdcl.org/resources/magazines-newspapers/',
-      extras: [],
+      extras: ['Libby magazines', 'Rosetta Stone', 'LinkedIn Learning', 'Morningstar', 'Palace Project'],
       access: [
         {
           provider: 'nyt',
-          label: 'New York Times',
-          url: 'https://nytimes.com/subscription/redeem/all-access?campaignId=89K8L&gift_code=45adbc3e1457c837',
+                    url: 'https://nytimes.com/subscription/redeem/all-access?campaignId=89K8L&gift_code=45adbc3e1457c837',
           kind: 'direct'
         },
         {
           provider: 'pressreader',
-          label: 'PressReader',
-          url: 'https://www.sdcl.org/resource/pressreader/',
+                    url: 'https://www.sdcl.org/resource/pressreader/',
           kind: 'portal'
         },
         {
@@ -323,57 +302,35 @@
       ]
     },
     {
-      id: 'cupertino',
-      name: 'Cupertino Library',
-      shortName: 'Cupertino',
-      location: 'Cupertino, CA',
+      id: 'santa-clara-county',
+      name: 'Santa Clara County Library District',
+      shortName: 'Santa Clara County',
+      location: 'Cupertino & Los Altos, CA',
       eResourcesUrl: 'https://sccld.org/magazines-news/',
-      extras: ['Santa Clara County Library District card'],
+      extras: [
+        'LinkedIn Learning',
+        'Mango Languages',
+        'Creativebug',
+        "O'Reilly Learning",
+        'LearningExpress',
+        'Brainfuse HelpNow',
+        'JobNow',
+        'VetNow'
+      ],
       access: [
         {
           provider: 'nyt',
-          label: 'New York Times',
-          url: 'https://sccld.org/nyt-online/',
+                    url: 'https://sccld.org/nyt-online/',
           kind: 'portal'
         },
         {
           provider: 'wsj',
-          label: 'Wall Street Journal',
-          url: 'https://sccld.org/magazines-news/',
+                    url: 'https://sccld.org/magazines-news/',
           kind: 'portal'
         },
         {
           provider: 'wapo',
-          label: 'Washington Post',
-          url: 'https://sccld.org/magazines-news/',
-          kind: 'portal'
-        }
-      ]
-    },
-    {
-      id: 'los-altos',
-      name: 'Los Altos Library',
-      shortName: 'Los Altos',
-      location: 'Los Altos, CA',
-      eResourcesUrl: 'https://sccld.org/magazines-news/',
-      extras: ['Santa Clara County Library District card'],
-      access: [
-        {
-          provider: 'nyt',
-          label: 'New York Times',
-          url: 'https://sccld.org/nyt-online/',
-          kind: 'portal'
-        },
-        {
-          provider: 'wsj',
-          label: 'Wall Street Journal',
-          url: 'https://sccld.org/magazines-news/',
-          kind: 'portal'
-        },
-        {
-          provider: 'wapo',
-          label: 'Washington Post',
-          url: 'https://sccld.org/magazines-news/',
+                    url: 'https://sccld.org/magazines-news/',
           kind: 'portal'
         }
       ]
@@ -384,18 +341,16 @@
       shortName: 'Santa Monica',
       location: 'Santa Monica, CA',
       eResourcesUrl: 'https://www.santamonica.gov/library-databases',
-      extras: ['ProQuest newspapers'],
+      extras: ['ProQuest newspapers', 'Mango Languages', 'LinkedIn Learning', 'Brainfuse HelpNow'],
       access: [
         {
           provider: 'nyt',
-          label: 'New York Times',
-          url: 'https://www.nytimes.com/subscription/redeem?campaignId=8JXJX&gift_code=98e471d27ef41b3b',
+                    url: 'https://www.nytimes.com/subscription/redeem?campaignId=8JXJX&gift_code=98e471d27ef41b3b',
           kind: 'direct'
         },
         {
           provider: 'pressreader',
-          label: 'PressReader',
-          url: 'https://www.pressreader.com/catalog',
+                    url: 'https://www.pressreader.com/catalog',
           kind: 'portal'
         }
       ]
@@ -406,7 +361,7 @@
       shortName: 'Irvine',
       location: 'Irvine, CA',
       eResourcesUrl: 'https://cityofirvine.gov/irvine-public-library/digital-library',
-      extras: ['ProQuest'],
+      extras: ['ProQuest', 'Libby', 'Ancestry Library', 'Tutor.com', 'Palace Project'],
       access: [
         {
           provider: 'ocregister',
@@ -422,30 +377,26 @@
       shortName: 'Berkeley',
       location: 'Berkeley, CA',
       eResourcesUrl: 'https://www.berkeleypubliclibrary.org/enewspapers-magazines-comics',
-      extras: [],
+      extras: ['Mango Languages', 'Consumer Reports'],
       access: [
         {
           provider: 'nyt',
-          label: 'New York Times',
-          url: 'https://services.berkeleypubliclibrary.org/nytimes_access.php',
+                    url: 'https://services.berkeleypubliclibrary.org/nytimes_access.php',
           kind: 'direct'
         },
         {
           provider: 'wsj',
-          label: 'Wall Street Journal',
-          url: 'https://services.berkeleypubliclibrary.org/wsj_access.php',
+                    url: 'https://services.berkeleypubliclibrary.org/wsj_access.php',
           kind: 'direct'
         },
         {
           provider: 'wapo',
-          label: 'Washington Post',
-          url: 'https://www.washingtonpost.com/subscribe/signin/special-offers?s_oe=SPECIALOFFER_BERKELEYPL',
+                    url: 'https://www.washingtonpost.com/subscribe/signin/special-offers?s_oe=SPECIALOFFER_BERKELEYPL',
           kind: 'direct'
         },
         {
           provider: 'sfchronicle',
-          label: 'SF Chronicle',
-          url: 'https://www.berkeleypubliclibrary.org/enewspapers-magazines-comics',
+                    url: 'https://www.berkeleypubliclibrary.org/enewspapers-magazines-comics',
           kind: 'search'
         }
       ]
@@ -456,18 +407,16 @@
       shortName: 'Oakland',
       location: 'Oakland, CA',
       eResourcesUrl: 'https://oaklandlibrary.org/resources-types/newspapers/',
-      extras: [],
+      extras: ['Libby', 'Kanopy'],
       access: [
         {
           provider: 'nyt',
-          label: 'New York Times',
-          url: 'https://oaklandlibrary.org/nytimes',
+                    url: 'https://oaklandlibrary.org/nytimes',
           kind: 'portal'
         },
         {
           provider: 'wsj',
-          label: 'Wall Street Journal',
-          url: 'https://partner.wsj.com/p/1148200010/enter-redemption-code/P4286TEHHRR4',
+                    url: 'https://partner.wsj.com/p/1148200010/enter-redemption-code/P4286TEHHRR4',
           kind: 'direct'
         },
         {
@@ -484,12 +433,11 @@
       shortName: 'Mountain View',
       location: 'Mountain View, CA',
       eResourcesUrl: 'https://library.mountainview.gov/borrow/magazines-newspapers',
-      extras: [],
+      extras: ['LinkedIn Learning', 'Consumer Reports'],
       access: [
         {
           provider: 'nyt',
-          label: 'New York Times',
-          url: 'https://library.mountainview.gov/borrow/magazines-newspapers/new-york-times-online',
+                    url: 'https://library.mountainview.gov/borrow/magazines-newspapers/new-york-times-online',
           kind: 'portal'
         }
       ]
@@ -500,12 +448,11 @@
       shortName: 'Sunnyvale',
       location: 'Sunnyvale, CA',
       eResourcesUrl: 'https://www.library.sunnyvale.ca.gov/books-more/eresources-by-subject/newspapers-magazines',
-      extras: [],
+      extras: ['LinkedIn Learning', 'Consumer Reports', 'Mango Languages'],
       access: [
         {
           provider: 'nyt',
-          label: 'New York Times',
-          url: 'https://www.library.sunnyvale.ca.gov/books-more/eresources-by-subject/newspapers-magazines',
+                    url: 'https://www.library.sunnyvale.ca.gov/books-more/eresources-by-subject/newspapers-magazines',
           kind: 'search'
         }
       ]
@@ -516,24 +463,21 @@
       shortName: 'Palo Alto',
       location: 'Palo Alto, CA',
       eResourcesUrl: 'https://library.cityofpaloalto.org/browse-magazines-and-newspapers/',
-      extras: [],
+      extras: ['Consumer Reports', 'Flipster', 'Libby'],
       access: [
         {
           provider: 'nyt',
-          label: 'New York Times',
-          url: 'https://pacl.idm.oclc.org/login/NYT',
+                    url: 'https://pacl.idm.oclc.org/login/NYT',
           kind: 'direct'
         },
         {
           provider: 'wsj',
-          label: 'Wall Street Journal',
-          url: 'https://pacl.idm.oclc.org/login/wsj',
+                    url: 'https://pacl.idm.oclc.org/login/wsj',
           kind: 'direct'
         },
         {
           provider: 'pressreader',
-          label: 'PressReader',
-          url: 'https://pacl.idm.oclc.org/login?url=https://www.pressreader.com/',
+                    url: 'https://pacl.idm.oclc.org/login?url=https://www.pressreader.com/',
           kind: 'portal'
         }
       ]
@@ -544,13 +488,18 @@
       shortName: 'Riverside',
       location: 'Riverside, CA',
       eResourcesUrl: 'https://riversideca.gov/library/library-services/online-resources',
-      extras: [],
+      extras: ['LearningExpress', 'Pronunciator', 'Brainfuse', 'HomeworkCA', 'Cloud Library NewsStand', 'ProQuest', 'Alexander Street'],
       access: [
         {
           provider: 'nyt',
-          label: 'New York Times',
-          url: 'https://riversideca.gov/library/library-services/online-resources/news-and-media',
-          kind: 'search'
+                    url: 'https://www.nytimes.com/subscription/redeem?campaignId=8JXJX&gift_code=98e471d27ef41b3b',
+          kind: 'direct'
+        },
+        {
+          provider: 'pressenterprise',
+          label: 'Press-Enterprise (NewsBank)',
+          url: 'https://infoweb.newsbank.com/apps/news/user/librarycard/RiversidePublic?destination=browse-multi%3Fp%3DNewsBank%26t%3Dfavorite%253APERBRENT%2521Press-Enterprise%2520Collection',
+          kind: 'direct'
         }
       ]
     },
@@ -560,12 +509,11 @@
       shortName: 'San Diego',
       location: 'San Diego, CA',
       eResourcesUrl: 'https://www.sandiego.gov/public-library/elibrary',
-      extras: ['ProQuest newspapers'],
+      extras: ['ProQuest newspapers', 'Rosetta Stone', 'Kanopy', 'JSTOR', 'Flipster', 'Brainfuse', 'Ancestry Library', 'Tutor.com'],
       access: [
         {
           provider: 'nyt',
-          label: 'New York Times',
-          url: 'https://sdpl.idm.oclc.org/login?url=https://ezmyaccount.nytimes.com/grouppass/redir',
+                    url: 'https://sdpl.idm.oclc.org/login?url=https://ezmyaccount.nytimes.com/grouppass/redir',
           kind: 'direct'
         },
         {
@@ -582,12 +530,11 @@
       shortName: 'Huntington Beach',
       location: 'Huntington Beach, CA',
       eResourcesUrl: 'https://hbpl.libguides.com/digital-library/home',
-      extras: ['NewsBank'],
+      extras: ['NewsBank', 'Consumer Reports', 'Kanopy', 'cloudLibrary'],
       access: [
         {
           provider: 'nyt',
-          label: 'New York Times',
-          url: 'https://hbpl.libguides.com/nyt',
+                    url: 'https://hbpl.libguides.com/nyt',
           kind: 'portal'
         }
       ]
@@ -598,18 +545,16 @@
       shortName: 'Marin County',
       location: 'Marin County, CA',
       eResourcesUrl: 'https://marinlibrary.org/magazines/',
-      extras: ['NewsBank'],
+      extras: ['NewsBank', 'Consumer Reports', 'Flipster'],
       access: [
         {
           provider: 'nyt',
-          label: 'New York Times',
-          url: 'https://marinet.lib.ca.us/screens/resources_nyt.html',
+                    url: 'https://marinet.lib.ca.us/screens/resources_nyt.html',
           kind: 'portal'
         },
         {
           provider: 'wapo',
-          label: 'Washington Post',
-          url: 'https://marinlibrary.org/washpost/',
+                    url: 'https://marinlibrary.org/washpost/',
           kind: 'portal'
         },
         {

@@ -16,8 +16,7 @@ test('catalog contains every library from the user list', () => {
     'Oceanside Public Library',
     'National City Public Library',
     'San Diego County Library',
-    'Cupertino Library',
-    'Los Altos Library',
+    'Santa Clara County Library District',
     'Santa Monica Public Library',
     'Irvine Public Library',
     'Berkeley Public Library',
@@ -47,7 +46,7 @@ test('all configured links are https', () => {
   for (const library of catalog.LIBRARIES) {
     assert.match(library.eResourcesUrl, /^https:\/\//, library.name);
     for (const access of library.access) {
-      assert.match(access.url, /^https:\/\//, `${library.name}: ${access.label}`);
+      assert.match(access.url, /^https:\/\//, `${library.name}: ${catalog.getAccessLabel(access)}`);
     }
   }
 });
@@ -68,6 +67,12 @@ test('hostname matching is suffix-aware but not fooled by lookalikes', () => {
   assert.equal(catalog.getNewspaperForHostname('example.com'), null);
 });
 
+test('access labels fall back to provider names', () => {
+  assert.equal(catalog.getAccessLabel({ provider: 'nyt' }), 'New York Times');
+  assert.equal(catalog.getAccessLabel({ provider: 'pressreader' }), 'PressReader');
+  assert.equal(catalog.getAccessLabel({ provider: 'nyt', label: 'Custom NYT route' }), 'Custom NYT route');
+});
+
 test('access summary aggregates newspapers and services', () => {
   const summary = catalog.summarizeAccess(['sfpl', 'palo-alto']);
   const nyt = summary.find((item) => item.key === 'nyt');
@@ -78,4 +83,17 @@ test('access summary aggregates newspapers and services', () => {
   const pressreader = summary.find((item) => item.key === 'pressreader');
   assert.ok(pressreader);
   assert.equal(pressreader.count, 2);
+});
+
+test('access summary includes paid non-newspaper resources', () => {
+  const sfpl = catalog.summarizeAccess(['sfpl']);
+  assert.ok(sfpl.some((item) => item.label === 'Consumer Reports'));
+  assert.ok(sfpl.some((item) => item.label === 'Rosetta Stone'));
+
+  const sandiego = catalog.summarizeAccess(['san-diego-public']);
+  assert.ok(sandiego.some((item) => item.label === 'Rosetta Stone'));
+
+  const santaClara = catalog.summarizeAccess(['santa-clara-county']);
+  assert.ok(santaClara.some((item) => item.label === 'LinkedIn Learning'));
+  assert.ok(santaClara.some((item) => item.label === 'Mango Languages'));
 });

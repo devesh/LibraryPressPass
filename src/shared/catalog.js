@@ -74,13 +74,20 @@
       .join(' ');
   }
 
+  function getAccessLabel(access) {
+    if (!access) return '';
+    const explicit = typeof access.label === 'string' ? access.label.trim() : '';
+    return explicit || getProviderLabel(access.provider);
+  }
+
   function getLibraryLabels(library) {
     const labels = [];
     const seen = new Set();
     for (const access of library.access || []) {
-      if (seen.has(access.label)) continue;
-      seen.add(access.label);
-      labels.push(access.label);
+      const label = getAccessLabel(access);
+      if (seen.has(label)) continue;
+      seen.add(label);
+      labels.push(label);
     }
     for (const extra of library.extras || []) {
       if (seen.has(extra)) continue;
@@ -136,6 +143,7 @@
     getNewspaperForHostname,
     getLibrariesByIds,
     getProviderLabel,
+    getAccessLabel,
     getLibraryLabels,
     summarizeAccess
   };

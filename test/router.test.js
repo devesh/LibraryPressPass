@@ -22,7 +22,7 @@ test('respects selected library priority', () => {
 });
 
 test('prefers a direct route over a lower-priority library search page', () => {
-  const result = route('nytimes.com', ['riverside', 'sfpl']);
+  const result = route('nytimes.com', ['monterey-county', 'sfpl']);
   assert.equal(result.best.libraryId, 'sfpl');
   assert.equal(result.best.kind, 'direct');
 });
@@ -57,9 +57,9 @@ test('ignores unknown sites', () => {
   assert.equal(result.status, 'unknown-site');
 });
 
-test('deduplicates identical access URLs across branches', () => {
-  const result = route('nytimes.com', ['cupertino', 'los-altos']);
+test('routes the shared Santa Clara County card', () => {
+  const result = route('nytimes.com', ['santa-clara-county']);
   assert.equal(result.status, 'matched');
-  assert.equal(result.best.libraryId, 'cupertino');
-  assert.equal(result.alternatives.length, 0);
+  assert.equal(result.best.libraryId, 'santa-clara-county');
+  assert.equal(result.best.provider, 'nyt');
 });

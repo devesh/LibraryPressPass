@@ -99,11 +99,10 @@ Add an entry to `src/config/libraries.js`:
   shortName: 'Example Library',
   location: 'Example, CA',
   eResourcesUrl: 'https://example.gov/library/e-resources',
-  extras: ['Libby magazines', 'ProQuest news'],
+  extras: ['Consumer Reports', 'Rosetta Stone', 'Libby magazines'],
   access: [
     {
       provider: 'nyt',
-      label: 'New York Times',
       url: 'https://example.gov/library/nyt',
       kind: 'portal'
     },
@@ -122,11 +121,11 @@ Add an entry to `src/config/libraries.js`:
 | Field | Required | Meaning |
 | --- | --- | --- |
 | `id` | yes | Stable identifier saved in extension storage. |
-| `name` | yes | Full library or branch name. |
+| `name` | yes | Full library system or card name. |
 | `shortName` | yes | Compact label used in the redirect card and priority list. |
 | `location` | yes | City or county shown under the library name. |
 | `eResourcesUrl` | yes | The library's newspaper/database landing page. Used for the fallback route. |
-| `extras` | no | Other services to show in the options summary, such as `Libby magazines`. |
+| `extras` | no | Other paid online resources to show in the options summary, such as `Consumer Reports`, `Rosetta Stone`, or `LinkedIn Learning`. |
 | `access` | yes | Ordered access points for that card. It may be empty. |
 
 ### Access fields
@@ -134,9 +133,31 @@ Add an entry to `src/config/libraries.js`:
 | Field | Required | Meaning |
 | --- | --- | --- |
 | `provider` | yes | A newspaper ID from the newspaper catalog, or `pressreader`. |
-| `label` | yes | What the reader will see, for example `New York Times`. |
+| `label` | no | Human-readable access-point name. Defaults to the provider's display name from `newspapers.js`, or `PressReader`. |
 | `url` | yes | The page to open. Use HTTPS. |
 | `kind` | no | `direct`, `portal`, or `search`. Defaults to `portal`. |
+
+`label` is only needed when the access route should be described differently from the newspaper itself. For example:
+
+```js
+{
+  provider: 'sfchronicle',
+  label: 'SF Chronicle (NewsBank)',
+  url: 'https://example.gov/library/sf-chronicle',
+  kind: 'direct'
+}
+```
+
+Omitting it produces the provider name automatically:
+
+```js
+{
+  provider: 'nyt',
+  url: 'https://example.gov/library/nyt',
+  kind: 'portal'
+}
+// displayed as "New York Times"
+```
 
 `kind` controls ranking:
 
@@ -146,7 +167,22 @@ Add an entry to `src/config/libraries.js`:
 
 Direct and portal routes are eligible for the automatic countdown. Search routes are not.
 
-If two libraries provide the same provider and URL, the router keeps only the first one. This is why Cupertino and Los Altos do not produce duplicate redirect cards.
+If two cards provide the same provider and URL, the router keeps only the first one. Model a shared card system once, at the card level, rather than listing every branch.
+
+### Other online resources
+
+`extras` is for resources that normally require a paid subscription but are included with a library card. Add short, recognizable labels:
+
+```js
+extras: [
+  'Consumer Reports',
+  'Rosetta Stone',
+  'LinkedIn Learning',
+  'Kanopy'
+]
+```
+
+The options page groups these under **Other online resources** and shows a count when several selected cards include the same resource. Keep the list to resources you can verify on the library's own site; offerings change frequently.
 
 ### Adding another provider
 
@@ -188,5 +224,5 @@ To smoke-test the options UI without installing the extension, open `src/options
 
 - Library subscriptions change. Prefer linking to the library's own e-resources page when a deep link is unstable.
 - Do not add card numbers, PINs, passwords, or personalized redemption codes to the config. The catalog only stores public access URLs.
-- Some libraries share a card system. Keep separate entries when the user listed separate branches, but reuse the same access URLs so the router deduplicates them.
+- Some libraries share a card system. Model the card, not each branch: Cupertino and Los Altos are one Santa Clara County Library District card.
 - PressReader availability varies. Only add `pressreader` to a newspaper's `providers` when it is a plausible route.
