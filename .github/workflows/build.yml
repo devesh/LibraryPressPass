@@ -44,7 +44,7 @@ jobs:
       - name: Package Firefox build
         run: |
           cd dist/firefox
-          zip -r ../library-press-pass-firefox.zip .
+          zip -r ../library-press-pass-firefox.xpi .
 
       - name: Upload Chrome artifact
         uses: actions/upload-artifact@v7
@@ -56,6 +56,6 @@ jobs:
       - name: Upload Firefox artifact
         uses: actions/upload-artifact@v7
         with:
-          name: library-press-pass-firefox
-          path: dist/library-press-pass-firefox.zip
+          name: library-press-pass-firefox-xpi
+          path: dist/library-press-pass-firefox.xpi
           if-no-files-found: error

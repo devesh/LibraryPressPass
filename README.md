@@ -146,7 +146,7 @@ npm run build
 - `npm run build` creates `dist/chrome` and `dist/firefox` from `src`.
 - The manifest content-script matches and host permissions are generated from the newspaper catalog, so adding a newspaper domain does not require editing the manifests by hand.
 
-GitHub Actions runs the tests, builds both browser variants, and uploads zipped Chrome and Firefox artifacts. The workflow is in [`.github/workflows/build.yml`](.github/workflows/build.yml).
+GitHub Actions runs the tests, builds both browser variants, and uploads a Chrome ZIP and a Firefox XPI. The workflow is in [`.github/workflows/build.yml`](.github/workflows/build.yml). Pushing a tag matching `v*` runs [`.github/workflows/release.yml`](.github/workflows/release.yml), which creates a GitHub Release with directly downloadable Chrome ZIP and Firefox XPI assets.
 
 ## Configuration
 

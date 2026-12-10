@@ -1,0 +1,62 @@
+name: Release extension
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish release assets
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build Chrome and Firefox extensions
+        run: npm run build
+
+      - name: Package Chrome build
+        run: |
+          cd dist/chrome
+          zip -r ../library-press-pass-chrome.zip .
+
+      - name: Package Firefox build
+        run: |
+          cd dist/firefox
+          zip -r ../library-press-pass-firefox.xpi .
+
+      - name: Create or update GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          assets=(
+            dist/library-press-pass-chrome.zip
+            dist/library-press-pass-firefox.xpi
+          )
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${assets[@]}" --clobber
+          else
+            gh release create "$TAG" "${assets[@]}" \
+              --title "Library Press Pass $TAG" \
+              --generate-notes
+          fi
