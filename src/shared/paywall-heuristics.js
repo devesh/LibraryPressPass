@@ -80,11 +80,11 @@
     const reasons = [];
 
     if (input.lockedMetadata) {
-      score += 6;
+      score += 4;
       reasons.push('page metadata marks the article as locked');
     }
     if (input.schemaLocked) {
-      score += 5;
+      score += 3;
       reasons.push('structured data says the article is not freely accessible');
     }
     if (input.wallVisible) {
@@ -114,6 +114,15 @@
       score -= 3;
       reasons.push('the page does not look like an article');
     }
+    if (
+      input.articleContentVisible &&
+      !input.wallVisible &&
+      !input.paywallText &&
+      !input.meteredText
+    ) {
+      score -= 2;
+      reasons.push('a substantial article body is visible without a wall');
+    }
 
     const hasStrongSignal = Boolean(
       input.lockedMetadata ||
@@ -124,11 +133,11 @@
     );
     if (!hasStrongSignal) score = Math.min(score, 2);
 
-    const level = score >= 6 ? 'high' : score >= 4 ? 'medium' : 'low';
+    const level = score >= 7 ? 'high' : score >= 4 ? 'medium' : 'low';
     return {
       score,
       level,
-      detected: level !== 'low',
+      detected: level === 'high',
       reasons
     };
   }

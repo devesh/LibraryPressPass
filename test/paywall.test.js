@@ -2,8 +2,18 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const paywall = require('../src/shared/paywall-heuristics.js');
 
-test('scores locked metadata on an article as high confidence', () => {
+test('does not act on locked metadata alone', () => {
   const result = paywall.scoreSignals({ lockedMetadata: true, articleContext: true });
+  assert.equal(result.level, 'medium');
+  assert.equal(result.detected, false);
+});
+
+test('acts when metadata and structured data agree', () => {
+  const result = paywall.scoreSignals({
+    lockedMetadata: true,
+    schemaLocked: true,
+    articleContext: true
+  });
   assert.equal(result.level, 'high');
   assert.equal(result.detected, true);
 });
@@ -15,7 +25,18 @@ test('scores a visible paywall message on an article as detected', () => {
     articleContext: true
   });
   assert.equal(result.detected, true);
-  assert.ok(result.score >= 6);
+  assert.ok(result.score >= 7);
+});
+
+test('suppresses a metadata-only match when the article body is visible', () => {
+  const result = paywall.scoreSignals({
+    lockedMetadata: true,
+    schemaLocked: true,
+    articleContext: true,
+    articleContentVisible: true
+  });
+  assert.equal(result.detected, false);
+  assert.equal(result.level, 'medium');
 });
 
 test('does not flag a generic subscribe dialog without paywall wording', () => {

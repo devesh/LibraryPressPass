@@ -128,6 +128,18 @@
     return /[a-z0-9]+(?:-[a-z0-9]+){3,}/i.test(lastSegment);
   }
 
+  function visibleArticleTextLength() {
+    let element = null;
+    try {
+      element = document.querySelector(config.articleSelectors.join(','));
+    } catch {
+      /* Ignore an invalid site-specific selector. */
+    }
+    if (!element) element = document.querySelector('main');
+    if (!element) return 0;
+    return String(element.innerText || '').replace(/\s+/g, ' ').trim().length;
+  }
+
   function hasPaywallScript() {
     const scripts = document.querySelectorAll('script[src]');
     for (const script of scripts) {
@@ -159,7 +171,8 @@
       meteredText,
       scrollLocked,
       paywallScript: hasPaywallScript(),
-      articleContext: hasArticleContext(jsonLd)
+      articleContext: hasArticleContext(jsonLd),
+      articleContentVisible: visibleArticleTextLength() >= 1200
     };
   }
 
